@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 700" width="1280" height="700" role="img" aria-label="Splitora — Spend Together. Settle Smarter. Built by Team Likith V, Ajay Raam B, Roshni M, Dattasri Gowda">
+  <defs>
+    <!-- Main canvas deep midnight-slate to indigo-teal modern gradient -->
+    <linearGradient id="bgCanvas" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050816" />
+      <stop offset="48%" stop-color="#0B132B" />
+      <stop offset="100%" stop-color="#071E26" />
+    </linearGradient>
+
+    <!-- Atmospheric gradient orbs -->
+    <radialGradient id="orbRight" cx="76%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.34" />
+      <stop offset="45%" stop-color="#6366F1" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#050816" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="orbLeft" cx="14%" cy="18%" r="42%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#06B6D4" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#050816" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Accent wordmark / italic headline gradient (Cyan -> Emerald -> Sky) -->
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="20%">
+      <stop offset="0%" stop-color="#818CF8" />
+      <stop offset="45%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+
+    <!-- Bottom neon gradient bar -->
+    <linearGradient id="barGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="38%" stop-color="#06B6D4" />
+      <stop offset="72%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+
+    <!-- Right elevated glass card background & border -->
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111936" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#0A1926" stop-opacity="0.94" />
+    </linearGradient>
+
+    <linearGradient id="cardBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.45" />
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.45" />
+    </linearGradient>
+
+    <!-- Halftone dot-matrix emblem gradient -->
+    <linearGradient id="matrixGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#A5B4FC" />
+      <stop offset="42%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+
+    <!-- Subtle background grid pattern -->
+    <pattern id="subtleDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#94A3B8" fill-opacity="0.08" />
+    </pattern>
+
+    <!-- Halftone dot-matrix pattern for the right-card emblem -->
+    <pattern id="dotMatrix" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="3.5" cy="3.5" r="2.05" fill="#FFFFFF" />
+    </pattern>
+
+    <!-- Mask turning solid Splitora vector shapes into glowing halftone dot-matrix art -->
+    <mask id="emblemDotMask">
+      <rect x="780" y="90" width="430" height="390" fill="#000000" />
+      <g fill="url(#dotMatrix)">
+        <!-- Outer circular ring (broken cleanly at top/bottom accents) -->
+        <circle cx="995" cy="272" r="126" fill="none" stroke="url(#dotMatrix)" stroke-width="26" />
+        <!-- Inner Split-Wallet / Ledger 'S' interlocking geometric form -->
+        <path d="M 1034 208
+                 C 1034 186, 956 186, 956 226
+                 C 956 260, 1044 252, 1044 294
+                 C 1044 338, 956 338, 956 312"
+              fill="none" stroke="url(#dotMatrix)" stroke-width="28" stroke-linecap="round" />
+        <!-- Split diagonal coin/share nodes -->
+        <circle cx="944" cy="272" r="16" fill="url(#dotMatrix)" />
+        <circle cx="1046" cy="272" r="16" fill="url(#dotMatrix)" />
+      </g>
+    </mask>
+
+    <!-- Soft glows -->
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="barGlow" x="-10%" y="-200%" width="120%" height="500%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer Rounded Hero Canvas -->
+  <rect x="0" y="0" width="1280" height="700" rx="28" fill="url(#bgCanvas)" />
+  <rect x="0" y="0" width="1280" height="700" rx="28" fill="url(#subtleDots)" />
+  <rect x="0" y="0" width="1280" height="700" rx="28" fill="url(#orbLeft)" />
+  <rect x="0" y="0" width="1280" height="700" rx="28" fill="url(#orbRight)" />
+
+  <!-- Subtle Hairline Outer Frame -->
+  <rect x="1" y="1" width="1278" height="698" rx="27" fill="none" stroke="url(#cardBorder)" stroke-width="1.5" opacity="0.55" />
+
+  <!-- ==================== LEFT EDITORIAL COLUMN ==================== -->
+  <!-- Brand Wordmark: Spli (crisp white serif) + tora (italic gradient serif) -->
+  <text x="64" y="148" font-family="Georgia, 'Times New Roman', Times, serif" font-size="108" font-weight="700" letter-spacing="-2">
+    <tspan fill="#F8FAFC">Spli</tspan><tspan fill="url(#accentGradient)" font-style="italic">tora</tspan>
+  </text>
+
+  <!-- Bracketed Monospace Subtitle Tag -->
+  <text x="68" y="196" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="600" letter-spacing="3.5" fill="#94A3B8">
+    <tspan fill="#22D3EE">[</tspan> FULL-STACK · FINTECH ENGINE <tspan fill="#34D399">]</tspan>
+  </text>
+
+  <!-- Editorial Two-Line Display Headline -->
+  <text x="64" y="292" font-family="Georgia, 'Times New Roman', Times, serif" font-size="52" font-weight="700" letter-spacing="-0.5" fill="#F1F5F9">
+    Where shared expenses
+  </text>
+  <text x="64" y="356" font-family="Georgia, 'Times New Roman', Times, serif" font-size="52" font-weight="700" letter-spacing="-0.5">
+    <tspan fill="#F1F5F9">meet </tspan><tspan fill="url(#accentGradient)" font-style="italic">smarter settlement.</tspan>
+  </text>
+
+  <!-- Feature Summary Lines -->
+  <text x="66" y="426" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="500" fill="#CBD5E1">
+    Digital Wallet · Exact &amp; % Splitting · Debt Simplification
+  </text>
+  <text x="66" y="460" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="500" fill="#94A3B8">
+    Atomic Ledger · Recharts Analytics · Supabase PostgreSQL
+  </text>
+
+  <!-- Team Attribution Pill -->
+  <rect x="66" y="498" width="676" height="44" rx="22" fill="#0F172A" fill-opacity="0.82" stroke="url(#cardBorder)" stroke-width="1.2" />
+  <text x="88" y="525" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600" letter-spacing="1.2">
+    <tspan fill="#34D399">TEAM</tspan>
+    <tspan fill="#475569"> · </tspan>
+    <tspan fill="#E2E8F0">Likith V</tspan>
+    <tspan fill="#22D3EE"> · </tspan>
+    <tspan fill="#E2E8F0">Ajay Raam B</tspan>
+    <tspan fill="#22D3EE"> · </tspan>
+    <tspan fill="#E2E8F0">Roshni M</tspan>
+    <tspan fill="#22D3EE"> · </tspan>
+    <tspan fill="#E2E8F0">Dattasri Gowda</tspan>
+  </text>
+
+  <!-- ==================== RIGHT GLASS / DOT-MATRIX CARD ==================== -->
+  <!-- Card Surface -->
+  <rect x="802" y="76" width="408" height="476" rx="22" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1.5" />
+
+  <!-- Subtle Inner Glow Behind Dot-Matrix Emblem -->
+  <circle cx="995" cy="272" r="142" fill="url(#orbRight)" opacity="0.95" />
+
+  <!-- Halftone Dotted Emblem Layer (Glow + Crisp Fill) -->
+  <g filter="url(#softGlow)" opacity="0.5">
+    <rect x="802" y="76" width="408" height="390" fill="url(#matrixGrad)" mask="url(#emblemDotMask)" />
+  </g>
+  <rect x="802" y="76" width="408" height="390" fill="url(#matrixGrad)" mask="url(#emblemDotMask)" />
+
+  <!-- Card Footer Divider -->
+  <line x1="828" y1="464" x2="1184" y2="464" stroke="#334155" stroke-width="1" opacity="0.7" />
+
+  <!-- 4-Column Real Technical Metrics Footer -->
+  <g font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <!-- Col 1 -->
+    <text x="832" y="498" font-size="16" font-weight="700" fill="#F8FAFC">Java 21</text>
+    <text x="832" y="519" font-size="12" fill="#94A3B8">Spring Boot</text>
+    <line x1="921" y1="482" x2="921" y2="524" stroke="#334155" stroke-width="1" opacity="0.65" />
+
+    <!-- Col 2 -->
+    <text x="935" y="498" font-size="16" font-weight="700" fill="#F8FAFC">React 18</text>
+    <text x="935" y="519" font-size="12" fill="#94A3B8">TypeScript</text>
+    <line x1="1032" y1="482" x2="1032" y2="524" stroke="#334155" stroke-width="1" opacity="0.65" />
+
+    <!-- Col 3 -->
+    <text x="1044" y="498" font-size="16" font-weight="700" fill="#22D3EE">3 Modes</text>
+    <text x="1044" y="519" font-size="12" fill="#94A3B8">Split Engine</text>
+    <line x1="1126" y1="482" x2="1126" y2="524" stroke="#334155" stroke-width="1" opacity="0.65" />
+
+    <!-- Col 4 -->
+    <text x="1136" y="498" font-size="16" font-weight="700" fill="#34D399">9 Tables</text>
+    <text x="1136" y="519" font-size="12" fill="#94A3B8">Postgres</text>
+  </g>
+
+  <!-- ==================== BOTTOM GLOWING GRADIENT BAR & PILL ==================== -->
+  <rect x="64" y="616" width="1152" height="7" rx="3.5" fill="url(#barGradient)" filter="url(#barGlow)" />
+
+  <!-- Centered Pill Overlapping the Glowing Gradient Bar -->
+  <rect x="404" y="596" width="472" height="46" rx="23" fill="#0B132B" stroke="url(#barGradient)" stroke-width="1.6" />
+  <text x="640" y="625" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16.5" font-weight="600" letter-spacing="0.3">
+    <tspan fill="#E2E8F0">splitora-psi.vercel.app</tspan>
+    <tspan fill="#475569">  |  </tspan>
+    <tspan fill="url(#accentGradient)">Spend Together. Settle Smarter.</tspan>
+  </text>
+</svg>

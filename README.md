@@ -1,35 +1,74 @@
-# Splitora — Spend Together. Settle Smarter.
+<div align="center">
 
-**Academic Project Title:** Digital Wallet and Expense Sharing System  
-**Academic Context:** B.E. 3rd Semester — Artificial Intelligence & Data Science, Java OOP Micro-Project
+<img src="./assets/splitora-hero.svg" alt="Splitora — Spend Together. Settle Smarter." width="100%" />
 
-Splitora is a full-stack digital wallet and group expense-sharing platform built with **React + TypeScript**, **Java 21 + Spring Boot 3**, and **PostgreSQL + Flyway**.
+<br />
+<br />
 
-> **Academic Simulation Notice:** Wallet funding in Splitora is simulated for academic demonstration. Splitora does not connect to real banks, payment gateways, or transfer actual funds.
+[![Live App (Vercel)](https://img.shields.io/badge/Live_App-Vercel-0B132B?style=for-the-badge&logo=vercel&logoColor=22D3EE)](https://splitora-psi.vercel.app)
+[![Backend API (Railway)](https://img.shields.io/badge/API-Railway-0B132B?style=for-the-badge&logo=railway&logoColor=34D399)](https://splitora-backend-production.up.railway.app/swagger-ui.html)
+[![Java 21](https://img.shields.io/badge/Java-21-0B132B?style=for-the-badge&logo=openjdk&logoColor=818CF8)](https://openjdk.org/projects/jdk/21/)
+[![Spring Boot 3.4.1](https://img.shields.io/badge/Spring_Boot-3.4.1-0B132B?style=for-the-badge&logo=springboot&logoColor=34D399)](https://spring.io/projects/spring-boot)
+[![React 18 + TypeScript](https://img.shields.io/badge/React_18-TypeScript-0B132B?style=for-the-badge&logo=react&logoColor=22D3EE)](https://react.dev/)
+[![PostgreSQL 17 (Supabase)](https://img.shields.io/badge/Supabase-PostgreSQL-0B132B?style=for-the-badge&logo=postgresql&logoColor=34D399)](https://supabase.com/)
+
+<h3>Splitora — Spend Together. Settle Smarter.</h3>
+<p><em>Digital Wallet and Expense Sharing System</em></p>
+
+</div>
 
 ---
 
+### Built Under Team
+
+> **Developed by:** **Likith V** · **Ajay Raam B** · **Roshni M** · **Dattasri Gowda**  
+> **Academic Project Title:** Digital Wallet and Expense Sharing System  
+> **Academic Context:** B.E. 3rd Semester — Artificial Intelligence & Data Science, Java OOP Micro-Project
+
+Splitora is a full-stack digital wallet and group expense-sharing platform built with **React + TypeScript**, **Java 21 + Spring Boot 3**, and **PostgreSQL + Flyway**.
+
+> [!NOTE]
+> **Academic Simulation Notice:** Wallet funding in Splitora is simulated for academic demonstration. Splitora does not connect to real banks, payment gateways, or transfer actual funds. All money movement (wallet top-ups, peer transfers, and settlement confirmations) is clearly badged as **Test Mode — Simulated Funds**, while persisting real atomic `@Transactional` `BigDecimal` ledger records to PostgreSQL.
+
+<img src="./assets/gradient-divider.svg" alt="" width="100%" />
+
+## Live Cloud Deployment
+
+| Service | Platform | Live Endpoint |
+|---|---|---|
+| **Web Frontend (Primary)** | Vercel | [splitora-psi.vercel.app](https://splitora-psi.vercel.app) |
+| **Web Frontend (Mirror)** | Railway | [splitora-frontend-production.up.railway.app](https://splitora-frontend-production.up.railway.app) |
+| **REST API** | Railway | `https://splitora-backend-production.up.railway.app/api` |
+| **OpenAPI / Swagger UI** | Railway | [splitora-backend-production.up.railway.app/swagger-ui.html](https://splitora-backend-production.up.railway.app/swagger-ui.html) |
+| **Health Endpoint** | Railway | [splitora-backend-production.up.railway.app/actuator/health](https://splitora-backend-production.up.railway.app/actuator/health) |
+| **Managed Database** | Supabase | PostgreSQL 17.12 (`ap-south-1` Session Pooler, Port `5432`) |
+
+<img src="./assets/gradient-divider.svg" alt="" width="100%" />
+
 ## Architecture Overview
 
-```
+```text
 React + TypeScript (Vite + Tailwind + Recharts)
         │  REST / JSON + JWT Bearer Auth
         ▼
 Java 21 Spring Boot 3.4.1 REST API (com.splitora)
         │  Spring Data JPA + Hibernate + Flyway
         ▼
-PostgreSQL 16 Relational Database
+PostgreSQL 16 Relational Database (Local / Supabase PostgreSQL 17)
 ```
 
----
+<img src="./assets/gradient-divider.svg" alt="" width="100%" />
 
 ## Project Directory Structure
 
-```
+```text
 splitora/
 ├── .env.example
 ├── docker-compose.yml
 ├── README.md
+├── assets/
+│   ├── splitora-hero.svg
+│   └── gradient-divider.svg
 ├── backend/
 │   ├── pom.xml
 │   └── src/
@@ -48,7 +87,9 @@ splitora/
 │       │   │   └── service/         # Business logic + SplitStrategy implementations
 │       │   └── resources/
 │       │       ├── application.yml
-│       │       └── db/migration/V1__initial_schema.sql
+│       │       └── db/migration/
+│       │           ├── V1__initial_schema.sql
+│       │           └── V2__enable_rls_security.sql
 │       └── test/
 │           ├── java/com/splitora/
 │           └── resources/application-test.yml
@@ -66,7 +107,7 @@ splitora/
         └── utils/           # INR currency & date formatters
 ```
 
----
+<img src="./assets/gradient-divider.svg" alt="" width="100%" />
 
 ## Java OOP Concepts Demonstrated
 
@@ -84,26 +125,30 @@ splitora/
 6. **Exception Handling & Collections:**
    - Custom exception hierarchy (`SplitoraException`) handled centrally by `GlobalExceptionHandler`, alongside `PriorityQueue`, `EnumMap`, `LinkedHashMap`, and `List` streams.
 
----
+<img src="./assets/gradient-divider.svg" alt="" width="100%" />
 
 ## Database Schema Overview
 
-Managed via Flyway (`V1__initial_schema.sql`):
+Managed via Flyway (`V1__initial_schema.sql` and `V2__enable_rls_security.sql`):
 
-- `users`: User accounts, BCrypt password hashes, status, avatar color, currency preference.
-- `wallets`: 1-to-1 wallet per user, `NUMERIC(19,2)` balance with `CHECK (balance >= 0)` and optimistic locking `version`.
-- `expense_groups` & `group_members`: Group metadata, roles (`OWNER`, `MEMBER`), soft-deactivation (`is_active`, `left_at`) preserving historical accounting.
-- `expenses` & `expense_participants`: Expense header, `split_method`, `status` (`ACTIVE`, `REVERSED`), `reversed_by_expense_id`, and exact participant shares.
-- `settlements`: Payer, receiver, `amount`, `payment_method` (`WALLET`, `EXTERNAL`), `status` (`PENDING`, `COMPLETED`, `CANCELLED`), unique `reference_code`.
-- `wallet_transactions`: Immutable ledger recording funding, peer transfers, shared expenses, and settlement payments with `idempotency_key`.
-- `notifications`: In-app alerts for wallet, transfer, group, expense, and settlement activity.
+| Table | Responsibility |
+|---|---|
+| `users` | User accounts, BCrypt password hashes, status, avatar color, currency preference. |
+| `wallets` | 1-to-1 wallet per user, `NUMERIC(19,2)` balance with `CHECK (balance >= 0)` and optimistic locking `version`. |
+| `expense_groups` & `group_members` | Group metadata, roles (`OWNER`, `MEMBER`), soft-deactivation (`is_active`, `left_at`) preserving historical accounting. |
+| `expenses` & `expense_participants` | Expense header, `split_method`, `status` (`ACTIVE`, `REVERSED`), `reversed_by_expense_id`, and exact participant shares. |
+| `settlements` | Payer, receiver, `amount`, `payment_method` (`WALLET`, `EXTERNAL`), `status` (`PENDING`, `COMPLETED`, `CANCELLED`), unique `reference_code`. |
+| `wallet_transactions` | Immutable ledger recording funding, peer transfers, shared expenses, and settlement payments with `idempotency_key`. |
+| `notifications` | In-app alerts for wallet, transfer, group, expense, and settlement activity. |
 
----
+<img src="./assets/gradient-divider.svg" alt="" width="100%" />
 
 ## Prerequisites & Setup
 
 ### 1. Environment Variables (Supabase Session Pooler, Port 5432)
+
 Copy `.env.example` to `.env` or export the variables (do **not** use Transaction Pooler port `6543`, because Flyway and Spring Data JPA/Hibernate require Session Pooler port `5432`):
+
 ```env
 DB_URL=jdbc:postgresql://<POOLER-HOST>:5432/postgres?sslmode=require
 DB_USERNAME=postgres.<PROJECT-REF>
@@ -114,52 +159,62 @@ CORS_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
 ```
 
 ### 2. Automated Test Database Setup (Isolated `splitora_test`)
+
 Automated Maven tests (`application-test.yml`) run against an isolated local PostgreSQL database `splitora_test`:
+
 ```sql
 CREATE ROLE splitora WITH LOGIN PASSWORD 'splitora_dev_password';
 CREATE DATABASE splitora OWNER splitora;
 CREATE DATABASE splitora_test OWNER splitora;
 ```
+
 Or via Docker:
+
 ```bash
 docker compose up -d
 ```
 
----
+<img src="./assets/gradient-divider.svg" alt="" width="100%" />
 
 ## Startup & Testing Commands
 
 ### Backend (Java 21 + Spring Boot)
+
 ```bash
 cd backend
 mvn spring-boot:run
 ```
+
 - API Base URL: `http://localhost:8080/api`
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
 - Health Check: `http://localhost:8080/actuator/health`
 
 Run backend tests:
+
 ```bash
 cd backend
 mvn test
 ```
 
 ### Frontend (React + Vite + TypeScript)
+
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
+
 - Frontend URL: `http://localhost:5173`
 
 Run frontend build & tests:
+
 ```bash
 cd frontend
 npm run build
 npm test
 ```
 
----
+<img src="./assets/gradient-divider.svg" alt="" width="100%" />
 
 ## Core REST API Endpoints
 
